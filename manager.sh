@@ -51,7 +51,6 @@ vpsm_self_update() {
         return 1
     fi
     vpsm_require_root || return 1
-    local backup_dir="${VPSM_BACKUP_DIR}/self-update"
     if ! vpsm_is_dry_run; then
         backup_directory_tar "${VPSM_ROOT}" "vps-manager-pre-update" "self-update" >/dev/null || true
     fi

@@ -21,6 +21,7 @@ VPSM_DRY_RUN="${VPSM_DRY_RUN:-0}"
 VPSM_NON_INTERACTIVE="${VPSM_NON_INTERACTIVE:-0}"
 VPSM_ASSUME_YES="${VPSM_ASSUME_YES:-0}"
 VPSM_COLOR="${VPSM_COLOR:-auto}"
+# shellcheck disable=SC2034
 VPSM_MANAGED_MARKER="# Managed by VPS Manager CLI"
 
 # Color setup (safe for non-color terminals and NO_COLOR)
@@ -35,22 +36,38 @@ vpsm_setup_colors() {
     fi
 
     if [[ "$use_color" -eq 1 ]]; then
+        # shellcheck disable=SC2034
         CLR_RESET=$'\033[0m'
+        # shellcheck disable=SC2034
         CLR_BOLD=$'\033[1m'
+        # shellcheck disable=SC2034
         CLR_DIM=$'\033[2m'
+        # shellcheck disable=SC2034
         CLR_RED=$'\033[0;31m'
+        # shellcheck disable=SC2034
         CLR_GREEN=$'\033[0;32m'
+        # shellcheck disable=SC2034
         CLR_YELLOW=$'\033[0;33m'
+        # shellcheck disable=SC2034
         CLR_BLUE=$'\033[0;34m'
+        # shellcheck disable=SC2034
         CLR_CYAN=$'\033[0;36m'
     else
+        # shellcheck disable=SC2034
         CLR_RESET=""
+        # shellcheck disable=SC2034
         CLR_BOLD=""
+        # shellcheck disable=SC2034
         CLR_DIM=""
+        # shellcheck disable=SC2034
         CLR_RED=""
+        # shellcheck disable=SC2034
         CLR_GREEN=""
+        # shellcheck disable=SC2034
         CLR_YELLOW=""
+        # shellcheck disable=SC2034
         CLR_BLUE=""
+        # shellcheck disable=SC2034
         CLR_CYAN=""
     fi
 }
@@ -153,6 +170,7 @@ vpsm_detect_os() {
         x86_64)  OS_DEB_ARCH="amd64" ;;
         aarch64|arm64) OS_DEB_ARCH="arm64" ;;
         armv7l)  OS_DEB_ARCH="armhf" ;;
+        # shellcheck disable=SC2034
         *)       OS_DEB_ARCH="$OS_ARCH" ;;
     esac
 
@@ -171,7 +189,9 @@ vpsm_detect_os() {
                 case "$key" in
                     ID) OS_ID="${val,,}" ;;
                     VERSION_ID) OS_VERSION_ID="$val" ;;
+                    # shellcheck disable=SC2034
                     VERSION_CODENAME) OS_VERSION_CODENAME="${val,,}" ;;
+                    # shellcheck disable=SC2034
                     PRETTY_NAME) OS_PRETTY_NAME="$val" ;;
                 esac
             fi
