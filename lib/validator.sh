@@ -160,3 +160,11 @@ validate_size_spec() {
     local val="$1"
     [[ "$val" =~ ^[0-9]+[kKmMgG]?$ ]]
 }
+
+validate_ssh_pubkey() {
+    local key="$1"
+    [[ -n "$key" ]] || return 1
+    # Single line only (prevent authorized_keys option/newline injection)
+    [[ "$key" != *$'\n'* && "$key" != *$'\r'* ]] || return 1
+    [[ "$key" =~ ^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp256|ecdsa-sha2-nistp384|ecdsa-sha2-nistp521)[[:space:]][A-Za-z0-9+/]+={0,3}([[:space:]].+)?$ ]]
+}

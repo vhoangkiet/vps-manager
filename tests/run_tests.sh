@@ -92,6 +92,9 @@ assert_ok   "accept valid CIDR"                   validate_cidr_or_ip "10.0.0.0/
 assert_fail "reject invalid IP octet"             validate_cidr_or_ip "999.0.0.1"
 assert_ok   "accept valid email"                  validate_email "admin@example.com"
 assert_fail "reject invalid email"                validate_email "not-an-email"
+assert_ok   "accept valid ssh-ed25519 pubkey"     validate_ssh_pubkey "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl user@host"
+assert_fail "reject invalid ssh pubkey"           validate_ssh_pubkey "not-a-key"
+assert_fail "reject ssh pubkey with newline"      validate_ssh_pubkey $'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\ncommand="id"'
 
 # Metadata safety (no eval/source)
 MFILE="${VPSM_DATA_DIR}/projects/demo.meta"

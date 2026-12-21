@@ -33,7 +33,7 @@ source "${VPSM_ROOT}/lib/metadata.sh"
 source "${VPSM_ROOT}/lib/menu.sh"
 
 # Load modules
-for _mod in system nginx php composer nodejs pm2 ssl postgresql supervisor cron docker project backup; do
+for _mod in system nginx php composer nodejs pm2 ssl postgresql supervisor cron docker project backup ssh; do
     # shellcheck disable=SC1090
     source "${VPSM_ROOT}/modules/${_mod}.sh"
 done
@@ -82,7 +82,8 @@ vpsm_main_menu() {
         menu_print_item "9" "Cron Job Management" "$(menu_status_badge "$(svc_status_label cron)")"
         menu_print_item "10" "PostgreSQL Management" "$(menu_status_badge "$(svc_status_label postgresql)")"
         menu_print_item "11" "Backup & Restore"
-        menu_print_item "12" "Update VPS Manager"
+        menu_print_item "12" "SSH Key Management"
+        menu_print_item "13" "Update VPS Manager"
         printf '\n'
         menu_print_item "0" "Exit"
         printf '\n%s==================================================%s\n' "${CLR_BLUE}" "${CLR_RESET}"
@@ -100,7 +101,8 @@ vpsm_main_menu() {
             9)  cron_menu ;;
             10) pg_menu ;;
             11) backup_menu ;;
-            12) vpsm_self_update; vpsm_pause ;;
+            12) ssh_menu ;;
+            13) vpsm_self_update; vpsm_pause ;;
             0)  printf 'Goodbye!\n'; return 0 ;;
             *)  log_warn "Invalid option: ${choice}" ;;
         esac
@@ -133,6 +135,7 @@ Modules:
   docker       {install|images|containers|volumes|networks|df|logs|backup-vol|rm-vol|rm-net|cleanup}
   postgresql   {install|clusters|databases|roles|create-db|drop-db|backup|restore|tuning}
   backup       {configs|list}
+  ssh          {list|add|remove|gen-deploy|show-pub|test}
   self-update  Update VPS Manager CLI from Git
 EOF
 }
@@ -177,6 +180,7 @@ vpsm_dispatch() {
                 *) printf 'Usage: vps-manager backup {configs|list}\n'; return 1 ;;
             esac
             ;;
+        ssh)        ssh_cli "$@" ;;
         self-update) vpsm_self_update ;;
         *)
             log_error "Unknown module: ${module}"
