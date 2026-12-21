@@ -166,11 +166,11 @@ vpsm_detect_os() {
     OS_PRETTY_NAME="Unknown Linux"
     OS_ARCH="$(uname -m 2>/dev/null || printf 'unknown')"
 
+    # shellcheck disable=SC2034
     case "$OS_ARCH" in
         x86_64)  OS_DEB_ARCH="amd64" ;;
         aarch64|arm64) OS_DEB_ARCH="arm64" ;;
         armv7l)  OS_DEB_ARCH="armhf" ;;
-        # shellcheck disable=SC2034
         *)       OS_DEB_ARCH="$OS_ARCH" ;;
     esac
 
@@ -186,12 +186,11 @@ vpsm_detect_os() {
                 val="${val%\"}"
                 val="${val#\'}"
                 val="${val%\'}"
+                # shellcheck disable=SC2034
                 case "$key" in
                     ID) OS_ID="${val,,}" ;;
                     VERSION_ID) OS_VERSION_ID="$val" ;;
-                    # shellcheck disable=SC2034
                     VERSION_CODENAME) OS_VERSION_CODENAME="${val,,}" ;;
-                    # shellcheck disable=SC2034
                     PRETTY_NAME) OS_PRETTY_NAME="$val" ;;
                 esac
             fi
