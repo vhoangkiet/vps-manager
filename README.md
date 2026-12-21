@@ -11,8 +11,20 @@ Công cụ CLI thuần Bash theo kiến trúc hybrid giúp tự động hóa cà
 
 ## Cài đặt nhanh
 
+### Cách 1: Cài qua APT Repository riêng (khuyên dùng sau khi publish GitHub Pages)
+
 ```bash
-git clone <your-repo-url> vps-manager
+curl -fsSL https://vhoangkiet.github.io/vps-manager/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/vps-manager.gpg
+echo "deb [signed-by=/usr/share/keyrings/vps-manager.gpg] https://vhoangkiet.github.io/vps-manager stable main" | sudo tee /etc/apt/sources.list.d/vps-manager.list
+sudo apt update && sudo apt install -y vps-manager
+```
+
+Xem hướng dẫn cấu hình 1 lần tại [APT Repository Guide](docs/apt-repository.md).
+
+### Cách 2: Cài trực tiếp từ Git
+
+```bash
+git clone https://github.com/vhoangkiet/vps-manager.git
 cd vps-manager
 sudo ./install.sh
 ```
