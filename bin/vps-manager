@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# bin/vps-manager - CLI wrapper symlinked into /usr/local/bin/vps-manager
+
+set -u -o pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ "$SOURCE" != /* ]] && SOURCE="${DIR}/${SOURCE}"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+VPSM_ROOT="$(cd -P "${SCRIPT_DIR}/.." && pwd)"
+export VPSM_ROOT
+
+exec "${VPSM_ROOT}/manager.sh" "$@"

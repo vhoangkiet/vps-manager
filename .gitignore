@@ -1,0 +1,12 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local runtime / test outputs
+*.log
+*.tmp
+*.bak
+.env

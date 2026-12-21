@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck and Bats
+        run: sudo apt-get update && sudo apt-get install -y shellcheck bats
+
+      - name: Bash syntax check
+        run: |
+          find . -name '*.sh' -o -path './bin/vps-manager' | sort | while read -r f; do
+            echo "Checking syntax: $f"
+            bash -n "$f"
+          done
+
+      - name: ShellCheck
+        run: |
+          shellcheck -x -S warning \
+            manager.sh install.sh uninstall.sh bin/vps-manager \
+            lib/*.sh modules/*.sh deploy/*.sh tests/run_tests.sh
+
+      - name: Run unit tests (standalone)
+        run: bash tests/run_tests.sh
+
+      - name: Run unit tests (Bats)
+        run: bats tests/unit/
