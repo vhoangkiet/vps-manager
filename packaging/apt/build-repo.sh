@@ -48,17 +48,28 @@ EOF
     fi
 )
 
-# Simple landing page for GitHub Pages
-cat > "${SITE_DIR}/index.html" <<'EOF'
+# Simple landing page for GitHub Pages (adapts to signed vs unsigned repo)
+if [[ -f "${SITE_DIR}/gpg.key" ]]; then
+    INSTALL_BLOCK='curl -fsSL https://vhoangkiet.github.io/vps-manager/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/vps-manager.gpg
+echo "deb [signed-by=/usr/share/keyrings/vps-manager.gpg] https://vhoangkiet.github.io/vps-manager stable main" | sudo tee /etc/apt/sources.list.d/vps-manager.list
+sudo apt update &amp;&amp; sudo apt install -y vps-manager'
+    SIGN_NOTE='<p style="color:#0a7d32"><strong>Status:</strong> GPG-signed APT repository.</p>'
+else
+    INSTALL_BLOCK='echo "deb [trusted=yes] https://vhoangkiet.github.io/vps-manager stable main" | sudo tee /etc/apt/sources.list.d/vps-manager.list
+sudo apt update &amp;&amp; sudo apt install -y vps-manager'
+    SIGN_NOTE='<p style="color:#9a6700"><strong>Status:</strong> Unsigned repository (configure <code>APT_GPG_KEY_ID</code> &amp; <code>APT_GPG_PRIVATE_KEY</code> secrets in GitHub Actions to enable GPG signing).</p>'
+fi
+
+cat > "${SITE_DIR}/index.html" <<EOF
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>VPS Manager CLI APT Repository</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:720px;margin:3rem auto;padding:0 1rem;line-height:1.6">
   <h1>VPS Manager CLI — APT Repository</h1>
+  ${SIGN_NOTE}
   <p>Install on Ubuntu / Debian:</p>
-  <pre style="background:#111;color:#eee;padding:1rem;border-radius:6px;overflow:auto">curl -fsSL https://vhoangkiet.github.io/vps-manager/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/vps-manager.gpg
-echo "deb [signed-by=/usr/share/keyrings/vps-manager.gpg] https://vhoangkiet.github.io/vps-manager stable main" | sudo tee /etc/apt/sources.list.d/vps-manager.list
-sudo apt update &amp;&amp; sudo apt install -y vps-manager</pre>
+  <pre style="background:#111;color:#eee;padding:1rem;border-radius:6px;overflow:auto">${INSTALL_BLOCK}</pre>
+  <p>Or download the latest <code>.deb</code> directly from <a href="https://github.com/vhoangkiet/vps-manager/releases">GitHub Releases</a>.</p>
 </body>
 </html>
 EOF
