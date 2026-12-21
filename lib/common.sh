@@ -245,27 +245,27 @@ vpsm_pause() {
 }
 
 vpsm_prompt_input() {
-    local prompt="$1"
-    local default="${2:-}"
-    local __var_name="$3"
-    local value=""
+    local _vpsm_prompt="$1"
+    local _vpsm_default="${2:-}"
+    local _vpsm_var_name="$3"
+    local _vpsm_val=""
 
-    if [[ -n "$default" ]]; then
-        read -r -p "${prompt} [${default}]: " value
-        value="${value:-$default}"
+    if [[ -n "$_vpsm_default" ]]; then
+        read -r -p "${_vpsm_prompt} [${_vpsm_default}]: " _vpsm_val
+        _vpsm_val="${_vpsm_val:-$_vpsm_default}"
     else
-        read -r -p "${prompt}: " value
+        read -r -p "${_vpsm_prompt}: " _vpsm_val
     fi
-    printf -v "$__var_name" '%s' "$value"
+    printf -v "$_vpsm_var_name" '%s' "$_vpsm_val"
 }
 
 vpsm_prompt_secret() {
-    local prompt="$1"
-    local __var_name="$2"
-    local value=""
-    read -r -s -p "${prompt}: " value
+    local _vpsm_prompt="$1"
+    local _vpsm_var_name="$2"
+    local _vpsm_val=""
+    read -r -s -p "${_vpsm_prompt}: " _vpsm_val
     printf '\n' >&2
-    printf -v "$__var_name" '%s' "$value"
+    printf -v "$_vpsm_var_name" '%s' "$_vpsm_val"
 }
 
 vpsm_timestamp() {

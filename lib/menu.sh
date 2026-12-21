@@ -28,13 +28,13 @@ menu_print_item() {
 }
 
 menu_select_option() {
-    local prompt="${1:-Select an option}"
-    local __out_var="$2"
-    local choice=""
+    local _vpsm_prompt="${1:-Select an option}"
+    local _vpsm_out_var="$2"
+    local _vpsm_input=""
     printf '\n'
-    read -r -p "${CLR_CYAN}${prompt}: ${CLR_RESET}" choice || choice="0"
-    choice="${choice//[[:space:]]/}"
-    printf -v "$__out_var" '%s' "$choice"
+    read -r -p "${CLR_CYAN}${_vpsm_prompt}: ${CLR_RESET}" _vpsm_input || _vpsm_input="0"
+    _vpsm_input="${_vpsm_input//[[:space:]]/}"
+    printf -v "$_vpsm_out_var" '%s' "$_vpsm_input"
 }
 
 menu_status_badge() {
