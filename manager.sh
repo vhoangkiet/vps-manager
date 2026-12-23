@@ -135,7 +135,7 @@ Modules:
   docker       {install|images|containers|volumes|networks|df|logs|backup-vol|rm-vol|rm-net|cleanup}
   postgresql   {install|clusters|databases|roles|create-db|drop-db|backup|restore|tuning}
   backup       {configs|list}
-  ssh          {list|add|remove|gen-deploy|show-pub|test}
+  ssh          {list|add|remove|gen-deploy|gen-github|show-pub|test}
   self-update  Update VPS Manager CLI from Git
 EOF
 }
