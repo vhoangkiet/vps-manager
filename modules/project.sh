@@ -60,7 +60,8 @@ project_create() {
     fi
 
     local project_root="${VPSM_PROJECTS_ROOT%/}/${name}"
-    local app_user="app_${name//-/_}"
+    local app_user="app_${name,,}"
+    app_user="${app_user//[^a-z0-9_]/_}"
     app_user="${app_user:0:32}"
 
     sec_create_app_user "$app_user" "$project_root" || return 1

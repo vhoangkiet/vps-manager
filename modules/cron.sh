@@ -51,7 +51,9 @@ cron_add_managed_job() {
         validate_username "$user" || { log_error "Invalid username: ${user}"; return 1; }
     fi
 
-    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${job_name}"
+    # Debian/Ubuntu cron ignores files in /etc/cron.d containing dots
+    local safe_job_name="${job_name//[^a-zA-Z0-9_-]/_}"
+    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${safe_job_name}"
     local content
     content="# Managed by VPS Manager CLI
 SHELL=/bin/bash
@@ -73,7 +75,8 @@ cron_create_laravel_scheduler() {
     validate_username "$app_user" || { log_error "Invalid user: ${app_user}"; return 1; }
     validate_safe_path "$work_dir" || { log_error "Invalid working dir: ${work_dir}"; return 1; }
 
-    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${project}-scheduler"
+    local safe_project="${project//[^a-zA-Z0-9_-]/_}"
+    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${safe_project}-scheduler"
     [[ -f "$cron_file" ]] && backup_file "$cron_file" "cron" >/dev/null || true
     vpsm_render_template "${VPSM_ROOT}/templates/cron/laravel-scheduler.cron" "$cron_file" \
         "PROJECT_NAME=${project}" \
@@ -88,7 +91,9 @@ cron_create_laravel_scheduler() {
 cron_remove_managed_job() {
     local job_name="$1"
     validate_project_name "$job_name" || { log_error "Invalid job name: ${job_name}"; return 1; }
-    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${job_name}"
+    # Debian/Ubuntu cron ignores files in /etc/cron.d containing dots
+    local safe_job_name="${job_name//[^a-zA-Z0-9_-]/_}"
+    local cron_file="${CRON_D_DIR:-/etc/cron.d}/vpsm-${safe_job_name}"
     [[ -f "$cron_file" ]] || { log_error "Managed cron job not found: ${job_name}"; return 1; }
     if ! vpsm_confirm "Remove managed cron job '${job_name}'?"; then
         return 0

@@ -20,7 +20,8 @@ validate_domain_or_localhost() {
 validate_project_name() {
     local name="$1"
     [[ -n "$name" && ${#name} -le 64 ]] || return 1
-    [[ "$name" =~ ^[a-z0-9][a-z0-9_-]*$ ]]
+    [[ "$name" == *".."* ]] && return 1
+    [[ "$name" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
 }
 
 validate_username() {
